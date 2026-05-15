@@ -30,4 +30,8 @@ This derived $Sentiment_t$ variable is then plugged into larger Vector Autoregre
 ## Related References
 - **Impact Analysis**: [[Social media sentiment and market behavior (Affuso 2019)]] proved the immense economic impact of these metrics, while [[News vs. Social Media (Kim-Hahm 2025)]] and [[Forecasting stock market volatility (Saravanos 2025)]] refined the models specifically to Twitter and Big Tech usage.
 - **Aggregation Math**: See [[Methods for aggregating investor sentiment (Liu 2024)]] for an explanation of why the $A$ pipeline equations are the primary point of failure in modern models.
-- **NLP Underpinning**: To see how the initial $M$ step generates vectors, investigate [[FinBERT]].
+- **NLP Underpinning — Classical**: The initial $M$ step uses [[FinBERT]].
+- **NLP Underpinning — Modern (2024–2025)**: LLM-based mining via [[Large Language Models in Finance]] and [[FinLlama (Konstantinidis 2024)]] supersedes FinBERT on sentiment F1.
+- **Retail-Attention Caveat**: [[WSB Retail Attention (Long 2024)]] shows high social-media attention on a stock predicts *retail buying*, but those retail trades then underperform. Naive "high sentiment → BUY" is a losing strategy; fade-the-hype is empirically justified.
+- **Cross-Asset Propagation**: Sentiment shocks propagate across related tickers. See [[Graph Neural Networks for Finance]] to model this contagion.
+- **Downstream Signal Generation**: See [[Reinforcement Learning for Trading]] for RL-based agents that consume aggregated sentiment, and [[Time Series Foundation Models]] for zero-shot price forecasters that accept sentiment as an exogenous covariate.

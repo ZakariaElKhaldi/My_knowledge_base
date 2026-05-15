@@ -32,3 +32,15 @@ Attention-based deep learning models that evaluate the semantic vectors of text 
 Many papers use classical ML as standard benchmarks or in ensemble layers to retain interpretability, rather than standard Deep Learning.
 - **XGBoost / Gradient Boosting:** Employed heavily when model interpretability via SHAP values is required, as seen in [[Stock Price Prediction FinBERT-Enhanced (Ruan 2025)]].
 - **Support Vector Machines (SVM):** Utilized for classification boundaries, specifically optimized via "Bagging" ensembles as seen in [[Stock price movement prediction Stocktwits (Liu 2023)]].
+
+### 4. State Space Models (Mamba)
+Linear-time alternative to transformers with content-aware state updates. The recurrence $h_t = \bar{A} h_{t-1} + \bar{B} x_t$ is computed in parallel via associative scan, making it viable for very long price histories. See [[Time Series Foundation Models]] and [[MambaStock (Shi 2024)]].
+
+### 5. Graph Neural Networks
+Model assets as nodes and relationships (sector, correlation, co-mention) as edges — capturing cross-asset contagion that independent models miss. See [[Graph Neural Networks for Finance]] and [[GNN Sentiment Stock Forecasting (Expert Systems 2025)]].
+
+### 6. Large Language Models
+Transformer-scale autoregressive models fine-tuned on finance corpora. Exceed [[FinBERT]] on sentiment F1 and gain reasoning capacity via chain-of-thought. See [[Large Language Models in Finance]] and [[FinLlama (Konstantinidis 2024)]].
+
+### 7. Reinforcement Learning
+Sequential decision-making over market states; optimizes cumulative reward rather than next-step accuracy. See [[Reinforcement Learning for Trading]] and [[DDQN Sentiment Trading (Hirchoua 2024)]].

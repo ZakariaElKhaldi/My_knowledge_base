@@ -28,3 +28,4 @@ $$P(Sentiment) = \text{softmax}(W \cdot h_{cls} + b)$$
 ## Related References
 - Many prediction models in this vault are utterly dependent on FinBERT to provide accurate states: see [[Stock price movement prediction Stocktwits (Liu 2023)]], [[News vs. Social Media (Kim-Hahm 2025)]], and [[Stock Price Prediction FinBERT-Enhanced (Ruan 2025)]].
 - Belongs to the broader category of [[Deep Learning Models]].
+- **FinBERT is being superseded in 2024–2025** by instruction-tuned LLMs — see [[Large Language Models in Finance]] and [[FinLlama (Konstantinidis 2024)]]. LLMs exceed FinBERT's sentiment F1 at higher compute. For a PFA-scale monolith, FinBERT remains the pragmatic default; LLMs are a post-MVP upgrade path.
