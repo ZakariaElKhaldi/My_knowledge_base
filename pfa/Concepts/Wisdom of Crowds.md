@@ -39,6 +39,13 @@ $$\underbrace{(\bar{f} - \theta)^2}_{\text{Collective Error}} = \underbrace{\fra
 The mathematics above strictly rely on the **Independence Assumption**—meaning individuals must guess without copying others.
 When social media enters the equation, "herding behavior" destroys independence. The Predictive Diversity drops to near-zero, and the Collective Error spikes.
 
+Recent WallStreetBets literature adds one more limitation: crowd quality changes by
+regime. [[Place Your Bets WSB Value (Bradley 2024)]] reports that WSB due-diligence
+informativeness declined after the GameStop event, and [[WSB Opinion Leaders (Mancini
+2024)]] shows that opinion-leader structure changed after the squeeze. CrowdSignal should
+therefore benchmark crowd signals by regime and user-quality proxies, not only by average
+sentiment.
+
 ## Related References
 - Researchers are forced to invent complex algorithmic ways to "re-distill" this math when dealing with noisy, herd-like online forums. See the artificial market equations designed to fix this in [[Distilling wisdom of crowds (Dong 2024)]].
 - Underpins the absolute fundamental rationale behind tracking [[Social Media Sentiment]]. If the crowd wasn't wise, sentiment tracking would have no predictive power.

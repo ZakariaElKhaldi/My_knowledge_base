@@ -35,3 +35,17 @@ This derived $Sentiment_t$ variable is then plugged into larger Vector Autoregre
 - **Retail-Attention Caveat**: [[WSB Retail Attention (Long 2024)]] shows high social-media attention on a stock predicts *retail buying*, but those retail trades then underperform. Naive "high sentiment → BUY" is a losing strategy; fade-the-hype is empirically justified.
 - **Cross-Asset Propagation**: Sentiment shocks propagate across related tickers. See [[Graph Neural Networks for Finance]] to model this contagion.
 - **Downstream Signal Generation**: See [[Reinforcement Learning for Trading]] for RL-based agents that consume aggregated sentiment, and [[Time Series Foundation Models]] for zero-shot price forecasters that accept sentiment as an exogenous covariate.
+
+## Attention Is Not Sentiment
+
+Recent literature, especially [[The Social Signal (2024)]], shows that attention and
+sentiment must be modeled separately. Attention measures how much a ticker is discussed;
+sentiment measures the direction of the discussion. They can predict opposite market
+effects:
+
+- sentiment can carry positive information,
+- attention can indicate overreaction and later reversal.
+
+For CrowdSignal, this means the model should include separate attention z-score,
+attention velocity, source-level attention, and sentiment features instead of treating
+post volume as just a confidence booster.

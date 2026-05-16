@@ -298,6 +298,23 @@ Head-to-head truth:
 > but most are not the same metric, so they should be shown as numeric distance rather
 > than as wins or losses.
 
+New literature implementation implications:
+
+| Literature addition                                    | What it changes in CrowdSignal                                                                                      |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| [[The Social Signal (2024)]]                           | Split attention from sentiment because attention can predict reversal while sentiment can predict positive returns. |
+| [[Social Media Attention Retail Trades (Hu Yan 2024)]] | Treat abnormal Reddit attention as an event and compute CAR/HPR around spikes.                                      |
+| [[Retail Attention Earnings StockTwits (2024)]]        | Separate ticker-level attention from market-level attention before judging signal quality.                          |
+| [[Place Your Bets WSB Value (Bradley 2024)]]           | Add regime and quality filters because WSB-style advice quality can decay after major meme-stock events.            |
+| [[WSB Opinion Leaders (Mancini 2024)]]                 | Add user-quality proxies when author identity exists; otherwise avoid claiming opinion-leader detection.            |
+| [[FinRL Benchmarking (Liu 2020 2021)]]                 | Add trading metrics: cumulative return, Sharpe, Calmar, max drawdown, transaction-cost-adjusted return.             |
+
+Implementation rule:
+
+> Before improving the model, generate benchmark outputs that expose the current model's
+> F1/AUC, CAR/HPR, Sharpe/Calmar, and baseline deltas. Improvements must then be judged
+> against this frozen current-model benchmark.
+
 Literature comparison:
 
 | Source                                                              |                                                                                                      Reported finding / number |                                                                          CrowdSignal comparable number | Comparison                                                                                                                                                                    |
@@ -370,7 +387,7 @@ Important limitations:
 
 ## 12. Final Thesis Truth
 
-The final thesis should say:
+The final thesis say:
 
 > CrowdSignal demonstrates that social-market prediction is not a simple sentiment problem.
 > Crowd sentiment has short-term predictive value, especially around immediate reactions,
@@ -384,3 +401,9 @@ Defense version:
 > attention becomes part of the market's feedback system. The strongest predictive signal
 > appears when crowd attention, market movement, and model confidence align in the short
 > window before the market absorbs or reverses the information.
+
+|                                     |                                                    |
+| ----------------------------------- | -------------------------------------------------- |
+| easures short-term attention impact |                                                    |
+| HPR                                 | Compare to Warkulat & Pelster attention portfolios |
+| Abnormal return                     |                                                    |

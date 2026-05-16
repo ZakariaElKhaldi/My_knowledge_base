@@ -49,3 +49,20 @@ Current backend treats each watchlist ticker independently — no mechanism for 
 - [[Social Media Sentiment]]: Node feature source.
 - [[FinBERT]]: Per-post sentiment extractor.
 - [[DASF-Net (2025)]]: Contemporary GNN paper with diffusion-based propagation.
+
+## Benchmark Update
+
+Source checked: https://www.sciencedirect.com/science/article/pii/S0020025525006887
+
+The implementation takeaway is to treat GNNs as a second-stage model after the benchmark
+layer is complete. CrowdSignal already computes co-movement and archetype edges, but it
+does not yet train a graph model. A fair future benchmark should compare:
+
+- independent ticker model,
+- sector graph,
+- return-correlation graph,
+- social co-mention graph,
+- combined graph.
+
+The correct direct metric should be Sharpe, F1/AUC, and trading return, not graph-edge
+correlation alone.

@@ -38,3 +38,19 @@ To prevent adversarial attacks from reconstructing the proprietary dataset used 
 - [[FinBERT]]: The underlying NLP model used for sentiment.
 - [[Deep Learning Models]]: This paper uses XGBoost over deep neural nets in the final layer for better SHAP interpretability.
 - [[Social Media Sentiment]]: The general field of utilizing these extracted factors for trading.
+
+## Benchmark Update
+
+Source checked: https://www.mdpi.com/2227-7390/13/17/2747
+
+The paper reports that FinBERT-enhanced technical features outperform technical-only and
+VADER/lexicon-sentiment baselines in AUC, F1-score, and simulated profitability. It
+reports AUC improvements of roughly 6.8-9.5 percentage points over baselines and notes
+that FinBERT-enhanced signals keep Sharpe ratios above 1.0 even in crash regimes.
+
+CrowdSignal implementation implication:
+
+- add technical-only baseline,
+- add sentiment-only baseline,
+- add sentiment + technical XGBoost baseline,
+- export AUC, F1, and simulated PnL/Sharpe so this comparison becomes direct.
